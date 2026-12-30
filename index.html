@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>鉄道時事問題2026</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --surface: #131d31;
+      --surface-2: #1a2742;
+      --text: #eef2f7;
+      --muted: #9fb0c8;
+      --accent: #10b981;
+      --accent-2: #059669;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --border: rgba(255, 255, 255, 0.12);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+      line-height: 1.55;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .hidden { display: none !important; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 56px;
+      padding: 0 14px;
+      background: rgba(11, 18, 32, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { font-weight: 700; font-size: 0.95rem; white-space: nowrap; }
+    .header-right { display: flex; align-items: center; gap: 8px; }
+    .chip {
+      font-size: 0.78rem;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .chip.timer.warn { border-color: var(--warn); color: #fde68a; }
+    .chip.timer.danger { border-color: var(--danger); color: #fecaca; }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-sm { padding: 6px 10px; font-size: 0.8rem; border-radius: 8px; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #052e16; }
+    .btn-primary:hover { background: var(--accent-2); color: #ecfdf5; }
+    .btn-danger { background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.5); color: #fecaca; }
+
+    .container { max-width: 820px; margin: 0 auto; padding: 18px 16px 36px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: 1.45rem; margin: 0 0 8px; }
+    h2 { font-size: 1.15rem; margin: 0 0 10px; }
+    p { margin: 0 0 10px; }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+    .notice {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      margin: 12px 0;
+    }
+    ul.clean { margin: 8px 0 0; padding-left: 18px; }
+    ul.clean li { margin-bottom: 6px; }
+
+    /* Part 1 Flash */
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+      margin: 10px 0 14px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 100%;
+      background: var(--accent);
+      transition: width 0.1s linear;
+    }
+    .station-box {
+      text-align: center;
+      padding: 26px 14px;
+      background: var(--surface-2);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .station-name { font-size: 1.6rem; font-weight: 800; letter-spacing: 0.03em; }
+    .choices-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    .choice-btn.selected {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+    .choices-3 .choice-btn { text-align: center; font-weight: 700; }
+    .choices-stack { display: flex; flex-direction: column; gap: 8px; }
+
+    /* Part 2 & 3 Split Layout (上下分割・内部スクロール) */
+    .p23-shell {
+      display: flex;
+      flex-direction: column;
+      height: calc(100dvh - 56px);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .passage-pane {
+      flex: 0 0 45%;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 14px 16px;
+      border-bottom: 2px solid var(--border);
+      background: var(--bg);
+    }
+    .passage-pane.expanded { flex: 0 0 65%; }
+    .q-pane {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 14px 16px 24px;
+      background: var(--surface);
+    }
+    @media (min-width: 860px) {
+      .p23-shell { flex-direction: row; }
+      .passage-pane, .passage-pane.expanded {
+        flex: 0 0 46%;
+        height: 100%;
+        border-bottom: none;
+        border-right: 1px solid var(--border);
+      }
+      .q-pane { height: 100%; }
+    }
+    .dialog-line { margin-bottom: 10px; font-size: 0.92rem; }
+    .speaker { font-weight: 700; color: #6ee7b7; margin-right: 4px; }
+    .q-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .nav-row { display: flex; justify-content: space-between; gap: 10px; margin-top: 14px; }
+
+    /* Drawer & Modal */
+    .drawer-backdrop, .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.65);
+      display: flex;
+      justify-content: flex-end;
+    }
+    .modal-backdrop { justify-content: center; align-items: center; padding: 16px; }
+    .drawer {
+      width: min(360px, 90vw);
+      height: 100%;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .modal {
+      width: min(440px, 100%);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .toc-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 12px 0; }
+    .toc-btn {
+      padding: 8px 4px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .toc-btn.answered { border-color: rgba(16, 185, 129, 0.7); background: rgba(16, 185, 129, 0.16); }
+    .toc-btn.flagged { box-shadow: inset 0 0 0 2px var(--warn); }
+    .code-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 14px 18px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-align: center;
+      margin: 12px 0;
+    }
+    .score-big { font-size: 2.4rem; font-weight: 800; color: #34d399; text-align: center; margin: 10px 0; }
+    select.inline-select {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">鉄道時事問題2026</div>
+    <div class="header-right">
+      <span class="chip" id="hdr-code">ID: ----</span>
+      <span class="chip timer hidden" id="hdr-timer">15:00</span>
+      <button class="btn btn-sm hidden" id="btn-toggle-pane" type="button">本文拡大</button>
+      <button class="btn btn-sm hidden" id="btn-open-toc" type="button">目次</button>
+      <button class="btn btn-sm btn-danger hidden" id="btn-open-quit" type="button">終了</button>
+    </div>
+  </header>
+
+  <!-- 1. トップ画面（配点・大問内容非公開） -->
+  <section id="screen-top" class="container">
+    <div class="card">
+      <h1>鉄道時事問題2026</h1>
+      <p class="muted">所要時間：約20分</p>
+      <div class="notice">
+        <strong>受験上の注意</strong>
+        <ul class="clean">
+          <li>開始すると個別の識別コードが発行されます。識別コードは成績の問い合わせ時に必要です。</li>
+          <li>終了後にアンケートがあります。アンケート回答後に合計点数が表示されます。</li>
+        </ul>
+      </div>
+      <button class="btn btn-primary" id="btn-start-test" type="button" style="width:100%;">テストを開始する</button>
+    </div>
+  </section>
+
+  <!-- 2. 第一問 事前説明 -->
+  <section id="screen-p1-intro" class="container hidden">
+    <div class="card">
+      <h2>注意事項</h2>
+      <div class="notice">
+        <strong>対象範囲・基準について</strong>
+        <ul class="clean">
+          <li>対象期間：<strong>2026年1月〜2026年12月</strong>。</li>
+          <li>対象地域：<strong>日本国内の駅</strong>のみを対象とします。</li>
+          <li>1問3.0秒の制限時間で進行し、選択後も時間終了まで自動遷移しません。後戻りもできません。</li>
+        </ul>
+      </div>
+      <button class="btn btn-primary" id="btn-p1-begin" type="button" style="width:100%;">開始する</button>
+    </div>
+  </section>
+
+  <!-- 3. 第一問 フラッシュクイズ -->
+  <section id="screen-p1-quiz" class="container hidden">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <span class="chip" id="p1-sec-label">セクション</span>
+        <span class="chip" id="p1-q-counter">1 / 5</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="p1-progress"></div></div>
+
+      <div id="p1-rest-view" class="station-box hidden">
+        <div class="muted" style="margin-bottom:6px;">次のセクション</div>
+        <div class="station-name" id="p1-rest-title">-</div>
+        <p class="muted" style="margin-top:8px;">準備ができたらスタートを押してください。</p>
+        <button class="btn btn-primary" id="btn-p1-sec-start" type="button">スタート</button>
+      </div>
+
+      <div id="p1-active-view">
+        <div class="station-box">
+          <div class="muted" id="p1-prompt-sub" style="margin-bottom:6px;">判定してください</div>
+          <div class="station-name" id="p1-station-name">-</div>
+        </div>
+        <div class="choices-3">
+          <button class="choice-btn" data-p1-ans="true" type="button">真(2026)</button>
+          <button class="choice-btn" data-p1-ans="false" type="button">偽</button>
+          <button class="choice-btn" data-p1-ans="unknown" type="button">わからない</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 第二問・第三問 事前説明 -->
+  <section id="screen-p23-intro" class="container hidden">
+    <div class="card">
+      <h2>案内</h2>
+      <p>ここからは制限時間<strong>15分</strong>のカウントダウン方式です。</p>
+      <ul class="clean">
+        <li>解答のやり直しや、フラグを付けて目次から確認することができます。</li>
+        <li>途中終了も可能です。</li>
+      </ul>
+      <button class="btn btn-primary" id="btn-p23-start" type="button" style="width:100%;margin-top:12px;">タイマーを開始する</button>
+    </div>
+  </section>
+
+  <!-- 5. 第二問・第三問 解答画面 -->
+  <section id="screen-p23-quiz" class="p23-shell hidden">
+    <div class="passage-pane" id="passage-pane"></div>
+    <div class="q-pane" id="q-pane">
+      <div class="q-toolbar">
+        <strong id="p23-q-title">問1</strong>
+        <button class="btn btn-sm" id="btn-toggle-flag" type="button">🚩 フラグ</button>
+      </div>
+      <p id="p23-q-text" style="font-weight:600;"></p>
+      <div id="p23-q-body"></div>
+      <div class="nav-row">
+        <button class="btn" id="btn-prev-q" type="button">← 前へ</button>
+        <button class="btn btn-primary" id="btn-next-q" type="button">次へ →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 終了画面（識別コードのみ表示） -->
+  <section id="screen-finish" class="container hidden">
+    <div class="card">
+      <h2>テスト終了</h2>
+      <p class="muted">以下の識別コードを控えたうえで、アンケートへお進みください。</p>
+      <div class="code-box" id="finish-code">----</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn" id="btn-copy-code" type="button" style="flex:1;">識別コードをコピー</button>
+        <button class="btn btn-primary" id="btn-go-survey" type="button" style="flex:1;">アンケートへ進む</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. アンケート画面（3問：難易度4段階・制限時間4段階・感想記述式） -->
+  <section id="screen-survey" class="container hidden">
+    <div class="card">
+      <h2>アンケート</h2>
+      <p class="muted">回答後、合計点数（100点満点）が表示されます。</p>
+      <div style="margin-bottom:12px;">
+        <label style="display:block;font-weight:600;margin-bottom:6px;">1. 全体の難易度はいかがでしたか？</label>
+        <select class="inline-select" id="survey-diff" style="width:100%;">
+          <option value="易しい">易しい</option>
+          <option value="やや易しい">やや易しい</option>
+          <option value="やや難しい" selected>やや難しい</option>
+          <option value="難しい">難しい</option>
+        </select>
+      </div>
+      <div style="margin-bottom:12px;">
+        <label style="display:block;font-weight:600;margin-bottom:6px;">2. 制限時間はいかがでしたか？</label>
+        <select class="inline-select" id="survey-time" style="width:100%;">
+          <option value="余裕があった">余裕があった</option>
+          <option value="ちょうどよかった" selected>ちょうどよかった</option>
+          <option value="やや短かった">やや短かった</option>
+          <option value="かなり短かった">かなり短かった</option>
+        </select>
+      </div>
+      <div style="margin-bottom:14px;">
+        <label style="display:block;font-weight:600;margin-bottom:6px;">3. 感想・コメント（任意）</label>
+        <textarea id="survey-comment" rows="3" style="width:100%;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);padding:10px;"></textarea>
+      </div>
+      <button class="btn btn-primary" id="btn-submit-survey" type="button" style="width:100%;">送信して点数を見る</button>
+    </div>
+  </section>
+
+  <!-- 8. 最終結果画面 -->
+  <section id="screen-result" class="container hidden">
+    <div class="card">
+      <h2>結果</h2>
+      <div class="score-big" id="final-score">0 / 100点</div>
+      <p class="muted" style="text-align:center;">識別コード: <strong id="result-code">----</strong></p>
+    </div>
+  </section>
+
+  <!-- 目次ドロワー -->
+  <div class="drawer-backdrop hidden" id="toc-backdrop">
+    <div class="drawer">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>目次</strong>
+        <button class="btn btn-sm" id="btn-close-toc" type="button">閉じる</button>
+      </div>
+      <p class="muted" style="margin-top:8px;">緑：解答済 / 黄枠：フラグ</p>
+      <div class="toc-grid" id="toc-grid"></div>
+    </div>
+  </div>
+
+  <!-- 途中終了モーダル -->
+  <div class="modal-backdrop hidden" id="quit-backdrop">
+    <div class="modal">
+      <h3 style="margin:0 0 8px;">テストを終了しますか？</h3>
+      <p class="muted">現在の回答状況で提出し、終了画面へ進みます。</p>
+      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px;">
+        <button class="btn" id="btn-cancel-quit" type="button">続ける</button>
+        <button class="btn btn-danger" id="btn-confirm-quit" type="button">終了して提出</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CONFIG = {
+      GAS_ENDPOINT: "https://script.google.com/macros/s/AKfycbylwxqhbMGJN6c4txWaNBYaj0oPBQy7qDQsRlHoKPJtTvZdAwxZ2ENS7_KIiJ-QxtP45A/exec",
+      P1_SECONDS_PER_Q: 3.0,
+      P23_SECONDS: 15 * 60
+    };
+
+    const TEST_DATA = {
+      part1: [
+        {
+          id: "new", title: "セクション1", pickCount: 5, minTrue: 1,
+          questions: [
+            { id: "new_01", station: "手柄山平和公園駅", answer: "true" },
+            { id: "new_02", station: "しきぶ駅", answer: "true" },
+            { id: "new_03", station: "上所駅", answer: "false" },
+            { id: "new_04", station: "仙巌園駅", answer: "false" },
+            { id: "new_05", station: "松川町停留場", answer: "false" },
+            { id: "new_06", station: "多肥駅", answer: "false" },
+            { id: "new_07", station: "豊岡だるま駅", answer: "false" },
+            { id: "new_08", station: "JR貝塚駅", answer: "false" },
+            { id: "new_09", station: "海老川さくら駅", answer: "false" }
+          ]
+        },
+        {
+          id: "closed1", title: "セクション2", pickCount: 5, minTrue: 1,
+          questions: [
+            { id: "c1_01", station: "北一已駅", answer: "true" },
+            { id: "c1_02", station: "秩父別駅", answer: "true" },
+            { id: "c1_03", station: "北秩父別駅", answer: "true" },
+            { id: "c1_04", station: "石狩沼田駅", answer: "true" },
+            { id: "c1_05", station: "彦山駅", answer: "false" },
+            { id: "c1_06", station: "上総亀山駅", answer: "false" },
+            { id: "c1_07", station: "津軽二股駅", answer: "false" },
+            { id: "c1_08", station: "三厩駅", answer: "false" }
+          ]
+        },
+        {
+          id: "closed2", title: "セクション3", pickCount: 5, minTrue: 1,
+          questions: [
+            { id: "c2_01", station: "仁山駅", answer: "true" },
+            { id: "c2_02", station: "二股駅", answer: "true" },
+            { id: "c2_03", station: "西黒崎駅", answer: "true" },
+            { id: "c2_04", station: "雄信内駅", answer: "false" },
+            { id: "c2_05", station: "南幌延駅", answer: "false" },
+            { id: "c2_06", station: "東滝川駅", answer: "false" },
+            { id: "c2_07", station: "初野駅", answer: "false" },
+            { id: "c2_08", station: "恩根内駅", answer: "false" },
+            { id: "c2_09", station: "赤井川駅", answer: "false" },
+            { id: "c2_10", station: "栗丘駅", answer: "false" }
+          ]
+        },
+        {
+          id: "ic1", title: "セクション4", pickCount: 5, minTrue: 1,
+          questions: [
+            { id: "ic1_01", station: "木花駅", answer: "true" },
+            { id: "ic1_02", station: "八日市駅", answer: "true" },
+            { id: "ic1_03", station: "雨晴駅", answer: "true" },
+            { id: "ic1_04", station: "氷見駅", answer: "true" },
+            { id: "ic1_05", station: "砺波駅", answer: "true" },
+            { id: "ic1_06", station: "城端駅", answer: "true" },
+            { id: "ic1_07", station: "北条町駅", answer: "true" },
+            { id: "ic1_08", station: "法華口駅", answer: "true" },
+            { id: "ic1_09", station: "田吉駅", answer: "false" },
+            { id: "ic1_10", station: "信楽駅", answer: "false" },
+            { id: "ic1_11", station: "飛騨古川駅", answer: "false" },
+            { id: "ic1_12", station: "猪谷駅", answer: "false" },
+            { id: "ic1_13", station: "越中八尾駅", answer: "false" },
+            { id: "ic1_14", station: "上野市駅", answer: "false" },
+            { id: "ic1_15", station: "熊野市駅", answer: "false" }
+          ]
+        },
+        {
+          id: "ic2", title: "セクション5", pickCount: 5, minTrue: 1,
+          questions: [
+            { id: "ic2_01", station: "信濃大町駅", answer: "true" },
+            { id: "ic2_02", station: "白馬駅", answer: "true" },
+            { id: "ic2_03", station: "三才駅", answer: "true" },
+            { id: "ic2_04", station: "黒姫駅", answer: "true" },
+            { id: "ic2_05", station: "中軽井沢駅", answer: "true" },
+            { id: "ic2_06", station: "南小谷駅", answer: "false" },
+            { id: "ic2_07", station: "穂高駅", answer: "false" },
+            { id: "ic2_08", station: "姨捨駅", answer: "false" },
+            { id: "ic2_09", station: "美濃赤坂駅", answer: "false" },
+            { id: "ic2_10", station: "東能代駅", answer: "false" },
+            { id: "ic2_11", station: "酒田駅", answer: "false" },
+            { id: "ic2_12", station: "久留里駅", answer: "false" },
+            { id: "ic2_13", station: "新島々駅", answer: "false" }
+          ]
+        }
+      ],
+      part2Passage: [
+        { speaker: "太郎", text: "そういえば、【 ア 】にあるくま川鉄道が、ついに全線で運転を再開したんだってね。" },
+        { speaker: "花子", text: "えっ、あの【 イ 】kmほどの路線だよね。【 ウ 】によって長らく運転を見合わせていたけれど、2021年11月に①一部区間で運転を再開して、2026年【 エ 】20日に念願の全線再開を迎えたんだよね！" },
+        { speaker: "太郎", text: "よく知っているね。復旧までに時間もかかったし、地元の人にとっても嬉しいニュースだと思うよ。" },
+        { speaker: "花子", text: "そうだよね！ところで、デジタル端末で駅スタンプを集められる「エキタグ」って知っている？実はくま川鉄道でも、2026年12月から線内の【 オ 】にエキタグを導入したんだよ！" },
+        { speaker: "太郎", text: "へえ、くま川鉄道でも集められるんだね。" },
+        { speaker: "花子", text: "エキタグの勢いはすごくて、2025年末時点では全国で【 カ 】だったのに、2026年12月23日時点では【 キ 】まで拡大したんだって。" },
+        { speaker: "太郎", text: "すごいペースだね。" },
+        { speaker: "花子", text: "特に②関西エリア（ここでは三重県を除く2府4県として扱う）では、【 ク 】へとここ1年で急拡大したんだよ！" }
+      ],
+      part2Questions: [
+        { id: "p2_1", label: "第二問 問1", type: "single", points: 3, shuffle: true, text: "空欄【 ア 】に入る都道府県として正しいものを選べ。", options: ["大分県", "熊本県", "佐賀県", "長崎県", "宮崎県", "鹿児島県"], answer: "熊本県" },
+        { id: "p2_2", label: "第二問 問2", type: "single", points: 3, shuffle: false, text: "空欄【 イ 】に入る路線の長さ（営業キロの目安）として正しいものを選べ。", options: ["15km", "20km", "25km", "30km", "35km", "40km", "45km", "50km"], answer: "25km" },
+        { id: "p2_3", label: "第二問 問3", type: "single", points: 3, shuffle: false, text: "空欄【 ウ 】に入る運転見合わせの原因として正しいものを選べ。", options: ["2016年熊本地震", "2018年西日本豪雨", "2020年豪雨災害", "2022年台風14号"], answer: "2020年豪雨災害" },
+        { id: "p2_4", label: "第二問 問4", type: "single", points: 4, shuffle: true, text: "下線部①（2021年11月に部分運転再開した区間）の両端にあてはまる組み合わせを選べ。", options: ["人吉温泉・肥後西村", "人吉温泉・あさぎり", "人吉温泉・湯前", "肥後西村・あさぎり", "肥後西村・湯前", "あさぎり・湯前"], answer: "肥後西村・湯前" },
+        { id: "p2_5", label: "第二問 問5", type: "single", points: 3, shuffle: false, text: "空欄【 エ 】に入る全線運転再開の月として正しいものを選べ。", options: ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"], answer: "9月" },
+        { id: "p2_6", label: "第二問 問6", type: "single", points: 3, shuffle: false, text: "空欄【 オ 】に入るエキタグ導入駅数として正しいものを選べ。", options: ["2駅", "4駅", "6駅", "8駅", "10駅", "12駅"], answer: "6駅" },
+        { id: "p2_7", label: "第二問 問7", type: "pair", points: 5, text: "空欄【 カ 】・【 キ 】の組み合わせとして正しいものを選べ。", optionsA: ["800駅", "1200駅", "1600駅", "2000駅", "2400駅", "2800駅"], optionsB: ["1050駅", "1450駅", "1850駅", "2250駅", "2650駅", "3050駅"], answerA: "1600駅", answerB: "2650駅" },
+        { id: "p2_8", label: "第二問 問8", type: "single", points: 4, shuffle: true, text: "空欄【 ク 】に入る関西エリアの導入駅数の推移として正しいものを選べ。", options: ["172駅 → 224駅", "172駅 → 292駅", "172駅 → 361駅", "172駅 → 426駅"], answer: "172駅 → 426駅" },
+        { id: "p2_9", label: "第二問 問9", type: "multi_penalty", points: 6, penaltyPerMiss: 2, shuffle: true, text: "下線部②関西エリアにおいて、エキタグを導入している事業者をすべて選べ。", options: ["阪急", "阪神", "京阪", "近鉄", "南海", "JR西日本", "Osaka Metro", "神戸市営地下鉄", "京都市営地下鉄"], answer: ["阪急", "阪神", "京阪", "近鉄", "南海", "JR西日本", "神戸市営地下鉄"] },
+        { id: "p2_10", label: "第二問 問10", type: "multi_penalty", points: 6, penaltyPerMiss: 2, shuffle: true, text: "下線部②関西エリアにおいて、エキタグを導入している事業者をすべて選べ。", options: ["近江鉄道", "信楽高原鐵道", "京都丹後鉄道", "水間鉄道", "神戸電鉄", "北条鉄道", "和歌山電鐵", "能勢電鉄", "山陽電車"], answer: ["近江鉄道", "神戸電鉄", "和歌山電鐵", "能勢電鉄"] }
+      ],
+      part3Passage: "2026年春 ダイヤ改正・運賃改定 一問一答（全7問）",
+      part3Questions: [
+        { id: "p3_1", label: "第三問 問1", type: "single", points: 4, shuffle: false, text: "2026年春のJR東日本の運賃改定により、きっぷの初乗り運賃（営業キロ3kmまで）は何円になったか。", options: ["140円", "150円", "160円", "170円", "180円", "190円"], answer: "160円" },
+        { id: "p3_2", label: "第三問 問2", type: "multi_exact", points: 4, shuffle: true, text: "2026年春の東海道新幹線ダイヤ改正の内容として正しいものをすべて選べ。", options: ["京都始発・上りの臨時「のぞみ」が新規設定された", "岐阜羽島始発・上りの臨時「こだま」が新規設定された", "小田原始発・下りの臨時「ひかり」が新規設定された", "夜行新幹線「ルミエールエクスプレス」がGWに運転された"], answer: ["京都始発・上りの臨時「のぞみ」が新規設定された", "岐阜羽島始発・上りの臨時「こだま」が新規設定された"] },
+        { id: "p3_3", label: "第三問 問3", type: "multi_exact", points: 4, shuffle: true, text: "2026年春のJR奈良線ダイヤ改正後における、みやこ路快速の停車駅としてあてはまるものをすべて選べ。", options: ["東福寺", "稲荷", "桃山", "JR小倉", "新田", "平城山"], answer: ["東福寺", "稲荷", "JR小倉", "新田"] },
+        { id: "p3_4", label: "第三問 問4", type: "triple", points: 6, text: "2026年春に取扱いが終了したJRの「往復割引」の制度内容として、正しい組み合わせを選べ。", options1: ["101km", "201km", "401km", "601km"], options2: ["復路の運賃", "往路および復路の運賃", "復路の運賃と特急料金", "往路と復路の運賃と特急料金"], options3: ["5%", "10%", "15%", "20%"], answer1: "601km", answer2: "往路および復路の運賃", answer3: "10%" },
+        { id: "p3_5", label: "第三問 問5", type: "multi_exact", points: 4, shuffle: true, text: "2026年春の近鉄ダイヤ変更により、新たに定期特急列車の停車駅に追加された駅をすべて選べ。", options: ["近鉄郡山", "五位堂", "田原本", "大和高田", "飛鳥", "河内国分"], answer: ["近鉄郡山", "五位堂"] },
+        { id: "p3_6", label: "第三問 問6", type: "single", points: 4, shuffle: false, text: "2026年春の近鉄ダイヤ変更により、近鉄大阪線に新設された列車種別は何か。", options: ["区間準急", "通勤準急", "区間急行", "通勤急行", "区間快速", "通勤快速"], answer: "区間急行" },
+        { id: "p3_7", label: "第三問 問7", type: "single", points: 4, shuffle: false, text: "2026年春の神戸市営地下鉄ダイヤ改正により、海岸線の平日日中ダイヤは毎時何本程度の運転となったか。", options: ["3本", "4本", "5本", "6本", "7.5本", "8本"], answer: "4本" }
+      ]
+    };
+
+    function shuffleArray(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function pickSectionQuestionsWithMinTrue(questions, pickCount, minTrue = 1) {
+      const count = Math.min(pickCount, questions.length);
+      const truePool = shuffleArray(questions.filter((q) => q.answer === "true"));
+      const falsePool = shuffleArray(questions.filter((q) => q.answer !== "true"));
+      const guaranteed = Math.min(minTrue, truePool.length, count);
+      const pickedTrue = truePool.slice(0, guaranteed);
+      const pickedIds = new Set(pickedTrue.map((q) => q.id));
+      const rest = shuffleArray([...truePool.slice(guaranteed), ...falsePool].filter((q) => !pickedIds.has(q.id)));
+      return shuffleArray([...pickedTrue, ...rest.slice(0, Math.max(0, count - pickedTrue.length))]).map((q, idx) => ({ ...q, order: idx + 1 }));
+    }
+
+    function generateCode() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let s = "RT26-";
+      for (let i = 0; i < 4; i++) s += chars[Math.floor(Math.random() * chars.length)];
+      return s;
+    }
+
+    const state = {
+      code: localStorage.getItem("rt26_code") || generateCode(),
+      attempt: Number(localStorage.getItem("rt26_attempt") || "1"),
+      p1Session: [],
+      p1SecIdx: 0,
+      p1QIdx: 0,
+      p1Selected: null,
+      p1TimerId: null,
+      p1Deadline: 0,
+      p1Log: [],
+      p23Questions: [],
+      p23Idx: 0,
+      p23Answers: {},
+      p23Flags: {},
+      p23ShuffledOptions: {},
+      p23Remaining: CONFIG.P23_SECONDS,
+      p23TimerId: null,
+      submitted: false
+    };
+    localStorage.setItem("rt26_code", state.code);
+    localStorage.setItem("rt26_attempt", String(state.attempt));
+
+    const $ = (id) => document.getElementById(id);
+    $("hdr-code").textContent = "ID: " + state.code;
+
+    function showScreen(id) {
+      ["screen-top", "screen-p1-intro", "screen-p1-quiz", "screen-p23-intro", "screen-p23-quiz", "screen-finish", "screen-survey", "screen-result"]
+        .forEach((s) => $(s).classList.toggle("hidden", s !== id));
+      const isP23 = id === "screen-p23-quiz";
+      $("hdr-timer").classList.toggle("hidden", !isP23);
+      $("btn-toggle-pane").classList.toggle("hidden", !isP23);
+      $("btn-open-toc").classList.toggle("hidden", !isP23);
+      $("btn-open-quit").classList.toggle("hidden", !isP23);
+    }
+
+    async function sendSilent(stage, extra = {}) {
+      if (!CONFIG.GAS_ENDPOINT) return;
+      try {
+        await fetch(CONFIG.GAS_ENDPOINT, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            code: state.code,
+            attempt: state.attempt,
+            stage,
+            timestamp: new Date().toISOString(),
+            part1Log: state.p1Log,
+            part23Answers: state.p23Answers,
+            ...extra
+          })
+        });
+      } catch (_) {}
+    }
+
+    function calcPart1Score() {
+      let score = 0;
+      for (const sec of state.p1Session) {
+        const logs = state.p1Log.filter((l) => l.sectionId === sec.id);
+        let streak = 0;
+        let bonus = false;
+        for (const l of logs) {
+          if (l.isCorrect) {
+            score += 1;
+            streak += 1;
+            if (streak === 5) bonus = true;
+          } else {
+            streak = 0;
+          }
+        }
+        if (bonus) score += 1;
+      }
+      return score;
+    }
+
+    function calcQuestionScore(q, ans) {
+      if (!ans) return 0;
+      if (q.type === "single") return ans === q.answer ? q.points : 0;
+      if (q.type === "pair") return (ans.a === q.answerA && ans.b === q.answerB) ? q.points : 0;
+      if (q.type === "triple") return (ans.a === q.answer1 && ans.b === q.answer2 && ans.c === q.answer3) ? q.points : 0;
+      if (q.type === "multi_exact") {
+        const sel = new Set(ans);
+        const cor = new Set(q.answer);
+        if (sel.size !== cor.size) return 0;
+        for (const x of cor) if (!sel.has(x)) return 0;
+        return q.points;
+      }
+      if (q.type === "multi_penalty") {
+        const sel = new Set(ans);
+        const cor = new Set(q.answer);
+        let misses = 0;
+        for (const x of sel) if (!cor.has(x)) misses += 1;
+        for (const x of cor) if (!sel.has(x)) misses += 1;
+        return Math.max(0, q.points - (q.penaltyPerMiss || 2) * misses);
+      }
+      return 0;
+    }
+
+    function calcTotalScore() {
+      const p1 = calcPart1Score();
+      let p23 = 0;
+      for (const q of state.p23Questions) p23 += calcQuestionScore(q, state.p23Answers[q.id]);
+      return p1 + p23;
+    }
+
+    $("btn-start-test").addEventListener("click", () => {
+      state.p1Session = TEST_DATA.part1.map((sec) => ({
+        id: sec.id,
+        title: sec.title,
+        questions: pickSectionQuestionsWithMinTrue(sec.questions, sec.pickCount, sec.minTrue || 1)
+      }));
+      state.p1Log = [];
+      state.p23Questions = [...TEST_DATA.part2Questions, ...TEST_DATA.part3Questions];
+      state.p23Answers = {};
+      state.p23Flags = {};
+      state.p23ShuffledOptions = {};
+      for (const q of state.p23Questions) {
+        if (q.options && q.shuffle) state.p23ShuffledOptions[q.id] = shuffleArray(q.options);
+      }
+      showScreen("screen-p1-intro");
+    });
+
+    $("btn-p1-begin").addEventListener("click", () => {
+      state.p1SecIdx = 0;
+      showScreen("screen-p1-quiz");
+      showPart1Rest();
+    });
+
+    function showPart1Rest() {
+      clearInterval(state.p1TimerId);
+      const sec = state.p1Session[state.p1SecIdx];
+      $("p1-sec-label").textContent = sec.title;
+      $("p1-q-counter").textContent = "待機中";
+      $("p1-rest-title").textContent = sec.title;
+      $("p1-rest-view").classList.remove("hidden");
+      $("p1-active-view").classList.add("hidden");
+    }
+
+    $("btn-p1-sec-start").addEventListener("click", () => {
+      state.p1QIdx = 0;
+      $("p1-rest-view").classList.add("hidden");
+      $("p1-active-view").classList.remove("hidden");
+      runPart1Question();
+    });
+
+    function runPart1Question() {
+      const sec = state.p1Session[state.p1SecIdx];
+      const q = sec.questions[state.p1QIdx];
+      state.p1Selected = null;
+      $("p1-q-counter").textContent = `${state.p1QIdx + 1} / ${sec.questions.length}`;
+      $("p1-station-name").textContent = q.station;
+      document.querySelectorAll("[data-p1-ans]").forEach((b) => b.classList.remove("selected"));
+
+      const durationMs = CONFIG.P1_SECONDS_PER_Q * 1000;
+      state.p1Deadline = Date.now() + durationMs;
+      $("p1-progress").style.width = "100%";
+
+      clearInterval(state.p1TimerId);
+      state.p1TimerId = setInterval(() => {
+        const rem = Math.max(0, state.p1Deadline - Date.now());
+        $("p1-progress").style.width = `${(rem / durationMs) * 100}%`;
+        if (rem <= 0) {
+          clearInterval(state.p1TimerId);
+          const selected = state.p1Selected || "no_answer";
+          const isCorrect = selected === q.answer;
+          state.p1Log.push({
+            sectionId: sec.id,
+            id: q.id,
+            order: q.order,
+            selected,
+            correct: q.answer,
+            isCorrect
+          });
+          if (state.p1QIdx + 1 < sec.questions.length) {
+            state.p1QIdx += 1;
+            runPart1Question();
+          } else if (state.p1SecIdx + 1 < state.p1Session.length) {
+            state.p1SecIdx += 1;
+            showPart1Rest();
+          } else {
+            sendSilent("part1_complete");
+            showScreen("screen-p23-intro");
+          }
+        }
+      }, 50);
+    }
+
+    document.querySelectorAll("[data-p1-ans]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.p1Selected = btn.getAttribute("data-p1-ans");
+        document.querySelectorAll("[data-p1-ans]").forEach((b) => b.classList.toggle("selected", b === btn));
+      });
+    });
+
+    $("btn-p23-start").addEventListener("click", () => {
+      state.p23Idx = 0;
+      state.p23Remaining = CONFIG.P23_SECONDS;
+      showScreen("screen-p23-quiz");
+      renderPart23();
+      startPart23Timer();
+    });
+
+    function startPart23Timer() {
+      clearInterval(state.p23TimerId);
+      updateTimerLabel();
+      state.p23TimerId = setInterval(() => {
+        state.p23Remaining -= 1;
+        updateTimerLabel();
+        if (state.p23Remaining <= 0) {
+          clearInterval(state.p23TimerId);
+          finishTest();
+        }
+      }, 1000);
+    }
+
+    function updateTimerLabel() {
+      const m = Math.floor(Math.max(0, state.p23Remaining) / 60);
+      const s = Math.max(0, state.p23Remaining) % 60;
+      const el = $("hdr-timer");
+      el.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      el.classList.toggle("warn", state.p23Remaining <= 180 && state.p23Remaining > 60);
+      el.classList.toggle("danger", state.p23Remaining <= 60);
+    }
+
+    function renderPassage(isPart2) {
+      const pane = $("passage-pane");
+      if (isPart2) {
+        pane.innerHTML = TEST_DATA.part2Passage
+          .map((d) => `<div class="dialog-line"><span class="speaker">${d.speaker}：</span>${d.text}</div>`)
+          .join("");
+      } else {
+        pane.innerHTML = `<h2>${TEST_DATA.part3Passage}</h2><p class="muted">各問の条件に従って解答してください。</p>`;
+      }
+    }
+
+    function renderPart23() {
+      const q = state.p23Questions[state.p23Idx];
+      const isPart2 = q.id.startsWith("p2_");
+      renderPassage(isPart2);
+      $("p23-q-title").textContent = q.label;
+      $("p23-q-text").textContent = q.text;
+      $("btn-toggle-flag").classList.toggle("selected", !!state.p23Flags[q.id]);
+
+      const body = $("p23-q-body");
+      body.innerHTML = "";
+      const cur = state.p23Answers[q.id];
+
+      if (q.type === "single") {
+        const opts = state.p23ShuffledOptions[q.id] || q.options;
+        const wrap = document.createElement("div");
+        wrap.className = "choices-stack";
+        opts.forEach((opt) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "choice-btn" + (cur === opt ? " selected" : "");
+          b.textContent = opt;
+          b.addEventListener("click", () => {
+            state.p23Answers[q.id] = opt;
+            renderPart23();
+          });
+          wrap.appendChild(b);
+        });
+        body.appendChild(wrap);
+      } else if (q.type === "multi_exact" || q.type === "multi_penalty") {
+        const opts = state.p23ShuffledOptions[q.id] || q.options;
+        const set = new Set(cur || []);
+        const wrap = document.createElement("div");
+        wrap.className = "choices-stack";
+        opts.forEach((opt) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "choice-btn" + (set.has(opt) ? " selected" : "");
+          b.textContent = opt;
+          b.addEventListener("click", () => {
+            if (set.has(opt)) set.delete(opt); else set.add(opt);
+            state.p23Answers[q.id] = Array.from(set);
+            renderPart23();
+          });
+          wrap.appendChild(b);
+        });
+        body.appendChild(wrap);
+      } else if (q.type === "pair") {
+        const val = cur || { a: "", b: "" };
+        body.innerHTML = `
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;">
+            <select class="inline-select" id="pair-a"><option value="">【 カ 】を選択</option>${q.optionsA.map((o) => `<option value="${o}" ${val.a===o?"selected":""}>${o}</option>`).join("")}</select>
+            <select class="inline-select" id="pair-b"><option value="">【 キ 】を選択</option>${q.optionsB.map((o) => `<option value="${o}" ${val.b===o?"selected":""}>${o}</option>`).join("")}</select>
+          </div>`;
+        $("pair-a").addEventListener("change", (e) => { state.p23Answers[q.id] = { ...state.p23Answers[q.id], a: e.target.value, b: (state.p23Answers[q.id]?.b || "") }; });
+        $("pair-b").addEventListener("change", (e) => { state.p23Answers[q.id] = { ...state.p23Answers[q.id], a: (state.p23Answers[q.id]?.a || ""), b: e.target.value }; });
+      } else if (q.type === "triple") {
+        const val = cur || { a: "", b: "", c: "" };
+        body.innerHTML = `
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;">
+            <select class="inline-select" id="tri-a"><option value="">①キロ程</option>${q.options1.map((o) => `<option value="${o}" ${val.a===o?"selected":""}>${o}</option>`).join("")}</select>
+            <select class="inline-select" id="tri-b"><option value="">②対象</option>${q.options2.map((o) => `<option value="${o}" ${val.b===o?"selected":""}>${o}</option>`).join("")}</select>
+            <select class="inline-select" id="tri-c"><option value="">③割引率</option>${q.options3.map((o) => `<option value="${o}" ${val.c===o?"selected":""}>${o}</option>`).join("")}</select>
+          </div>`;
+        const sync = () => {
+          state.p23Answers[q.id] = { a: $("tri-a").value, b: $("tri-b").value, c: $("tri-c").value };
+        };
+        $("tri-a").addEventListener("change", sync);
+        $("tri-b").addEventListener("change", sync);
+        $("tri-c").addEventListener("change", sync);
+      }
+
+      $("btn-prev-q").disabled = state.p23Idx === 0;
+      $("btn-next-q").textContent = state.p23Idx === state.p23Questions.length - 1 ? "提出する" : "次へ →";
+    }
+
+    $("btn-toggle-flag").addEventListener("click", () => {
+      const q = state.p23Questions[state.p23Idx];
+      state.p23Flags[q.id] = !state.p23Flags[q.id];
+      renderPart23();
+    });
+    $("btn-prev-q").addEventListener("click", () => {
+      if (state.p23Idx > 0) { state.p23Idx -= 1; renderPart23(); }
+    });
+    $("btn-next-q").addEventListener("click", () => {
+      if (state.p23Idx < state.p23Questions.length - 1) { state.p23Idx += 1; renderPart23(); }
+      else finishTest();
+    });
+
+    $("btn-toggle-pane").addEventListener("click", () => {
+      const expanded = $("passage-pane").classList.toggle("expanded");
+      $("btn-toggle-pane").textContent = expanded ? "本文縮小" : "本文拡大";
+    });
+
+    $("btn-open-toc").addEventListener("click", () => {
+      const grid = $("toc-grid");
+      grid.innerHTML = "";
+      state.p23Questions.forEach((q, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        const ans = state.p23Answers[q.id];
+        const hasAns = Array.isArray(ans) ? ans.length > 0 : !!ans;
+        b.className = "toc-btn" + (hasAns ? " answered" : "") + (state.p23Flags[q.id] ? " flagged" : "");
+        b.textContent = i + 1;
+        b.addEventListener("click", () => {
+          state.p23Idx = i;
+          $("toc-backdrop").classList.add("hidden");
+          renderPart23();
+        });
+        grid.appendChild(b);
+      });
+      $("toc-backdrop").classList.remove("hidden");
+    });
+    $("btn-close-toc").addEventListener("click", () => $("toc-backdrop").classList.add("hidden"));
+
+    $("btn-open-quit").addEventListener("click", () => $("quit-backdrop").classList.remove("hidden"));
+    $("btn-cancel-quit").addEventListener("click", () => $("quit-backdrop").classList.add("hidden"));
+    $("btn-confirm-quit").addEventListener("click", () => {
+      $("quit-backdrop").classList.add("hidden");
+      finishTest();
+    });
+
+    function finishTest() {
+      clearInterval(state.p1TimerId);
+      clearInterval(state.p23TimerId);
+      if (!state.submitted) {
+        state.submitted = true;
+        sendSilent("final_submit", { score: calcTotalScore() });
+      }
+      $("finish-code").textContent = state.code;
+      showScreen("screen-finish");
+    }
+
+    $("btn-copy-code").addEventListener("click", () => {
+      navigator.clipboard?.writeText(state.code).catch(() => {});
+    });
+    $("btn-go-survey").addEventListener("click", () => showScreen("screen-survey"));
+
+    $("btn-submit-survey").addEventListener("click", () => {
+      const score = calcTotalScore();
+      sendSilent("survey_submit", {
+        score,
+        difficulty: $("survey-diff").value,
+        timeLimitFeedback: $("survey-time").value,
+        comment: $("survey-comment").value
+      });
+      $("final-score").textContent = `${score} / 100点`;
+      $("result-code").textContent = state.code;
+      showScreen("screen-result");
+    });
+  </script>
+</body>
+</html>
