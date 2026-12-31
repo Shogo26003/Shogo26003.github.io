@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>鉄道時事問題2026</title>
   <style>
+    .btn.flagged {
+  background: rgba(245, 158, 11, 0.24);
+  border-color: var(--warn);
+  color: #fde68a;
+  font-weight: 700;
+}
     :root {
       --bg: #0b1220;
       --surface: #131d31;
@@ -267,6 +273,7 @@
       border-radius: 8px;
       padding: 8px 10px;
       font-size: 0.92rem;
+      max-width:100%;
     }
   </style>
 </head>
@@ -396,18 +403,18 @@
       <div style="margin-bottom:12px;">
         <label style="display:block;font-weight:600;margin-bottom:6px;">1. 全体の難易度はいかがでしたか？</label>
         <select class="inline-select" id="survey-diff" style="width:100%;">
-          <option value="とても易しい">とても易しい</option>
+          <option value="とても易しい" selected>とても易しい</option>
           <option value="やや易しい">やや易しい</option>
-          <option value="やや難しい" selected>やや難しい</option>
+          <option value="やや難しい">やや難しい</option>
           <option value="とても難しい">とても難しい</option>
         </select>
       </div>
       <div style="margin-bottom:12px;">
         <label style="display:block;font-weight:600;margin-bottom:6px;">2. 制限時間はいかがでしたか？</label>
         <select class="inline-select" id="survey-time" style="width:100%;">
-          <option value="かなり長かった">かなり長かった</option>
+          <option value="かなり長かった" selected>かなり長かった</option>
           <option value="やや長かった">やや長かった</option>
-          <option value="やや短かった" selected>やや短かった</option>
+          <option value="やや短かった">やや短かった</option>
           <option value="かなり短かった">かなり短かった</option>
         </select>
       </div>
@@ -593,7 +600,26 @@
         { id: "p3_1", num: 1, label: "第三問 問1", type: "single", points: 4, shuffle: false, text: "2026年春のJR東日本の運賃改定により、きっぷの初乗り運賃（営業キロ3kmまで）は何円になったか。", options: ["140円", "150円", "160円", "170円", "180円", "190円"], answer: "160円" },
         { id: "p3_2", num: 2, label: "第三問 問2", type: "multi_exact", points: 4, shuffle: true, text: "2026年春の東海道新幹線ダイヤ改正の内容として正しいものをすべて選べ。", options: ["京都始発・上りの臨時「のぞみ」が新規設定された", "岐阜羽島始発・上りの臨時「こだま」が新規設定された", "小田原始発・下りの臨時「ひかり」が新規設定された", "夜行新幹線「ルミエールエクスプレス」がGWに運転された"], answer: ["京都始発・上りの臨時「のぞみ」が新規設定された", "岐阜羽島始発・上りの臨時「こだま」が新規設定された"] },
         { id: "p3_3", num: 3, label: "第三問 問3", type: "multi_exact", points: 4, shuffle: true, text: "2026年春のJR奈良線ダイヤ改正後における、みやこ路快速の停車駅としてあてはまるものをすべて選べ。", options: ["東福寺", "稲荷", "桃山", "JR小倉", "新田", "平城山"], answer: ["東福寺", "稲荷", "JR小倉", "新田"] },
-        { id: "p3_4", num: 4, label: "第三問 問4", type: "triple", points: 6, text: "2026年春に取扱いが終了したJRの「往復割引」の制度内容として、正しい組み合わせを選べ。", options1: ["101km", "201km", "401km", "601km"], options2: ["復路の運賃", "往路および復路の運賃", "復路の運賃と特急料金", "往路と復路の運賃と特急料金"], options3: ["5%", "10%", "15%", "20%"], answer1: "601km", answer2: "往路および復路の運賃", answer3: "10%" },
+        {
+  id: "p3_4",
+  num: 4,
+  label: "第三問 問4",
+  type: "triple",
+  points: 6,
+  text: "2026年春にJRの往復割引の取扱いが終了したが、どのようなものであったか。空欄に当てはまる組み合わせを選べ。",
+  template: [
+    "片道の営業キロが",
+    "以上の区間を往復する場合、",
+    "が",
+    "引きになる。"
+  ],
+  options1: ["101km", "201km", "401km", "601km"],
+  options2: ["復路の運賃", "往路および復路の運賃", "復路の運賃と特急料金", "往路と復路の運賃と特急料金"],
+  options3: ["5%", "10%", "15%", "20%"],
+  answer1: "601km",
+  answer2: "往路および復路の運賃",
+  answer3: "10%"
+}
         { id: "p3_5", num: 5, label: "第三問 問5", type: "multi_exact", points: 4, shuffle: true, text: "2026年春の近鉄ダイヤ変更により、新たに定期特急列車の停車駅に追加された駅をすべて選べ。", options: ["近鉄郡山", "五位堂", "田原本", "大和高田", "飛鳥", "河内国分"], answer: ["近鉄郡山", "五位堂"] },
         { id: "p3_6", num: 6, label: "第三問 問6", type: "single", points: 4, shuffle: false, text: "2026年春の近鉄ダイヤ変更により、近鉄大阪線に新設された列車種別は何か。", options: ["区間準急", "通勤準急", "区間急行", "通勤急行", "区間快速", "通勤快速"], answer: "区間急行" },
         { id: "p3_7", num: 7, label: "第三問 問7", type: "single", points: 4, shuffle: false, text: "2026年春の神戸市営地下鉄ダイヤ改正により、海岸線の平日日中ダイヤは毎時何本程度の運転となったか。", options: ["3本", "4本", "5本", "6本", "7.5本", "8本"], answer: "4本" }
@@ -870,7 +896,8 @@
       renderPassage(isPart2);
       $("p23-q-title").textContent = q.label;
       $("p23-q-text").textContent = q.text;
-      $("btn-toggle-flag").classList.toggle("selected", !!state.p23Flags[q.id]);
+      $("btn-toggle-flag").classList.toggle("flagged", !!state.p23Flags[q.id]);
+
 
       const body = $("p23-q-body");
       body.innerHTML = "";
@@ -919,21 +946,39 @@
           </div>`;
         $("pair-a").addEventListener("change", (e) => { state.p23Answers[q.id] = { a: e.target.value, b: (state.p23Answers[q.id]?.b || "") }; });
         $("pair-b").addEventListener("change", (e) => { state.p23Answers[q.id] = { a: (state.p23Answers[q.id]?.a || ""), b: e.target.value }; });
-      } else if (q.type === "triple") {
-        const val = cur || { a: "", b: "", c: "" };
-        body.innerHTML = `
-          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;">
-            <select class="inline-select" id="tri-a"><option value="">①キロ程</option>${q.options1.map((o) => `<option value="${o}" ${val.a===o?"selected":""}>${o}</option>`).join("")}</select>
-            <select class="inline-select" id="tri-b"><option value="">②対象</option>${q.options2.map((o) => `<option value="${o}" ${val.b===o?"selected":""}>${o}</option>`).join("")}</select>
-            <select class="inline-select" id="tri-c"><option value="">③割引率</option>${q.options3.map((o) => `<option value="${o}" ${val.c===o?"selected":""}>${o}</option>`).join("")}</select>
-          </div>`;
-        const sync = () => {
-          state.p23Answers[q.id] = { a: $("tri-a").value, b: $("tri-b").value, c: $("tri-c").value };
-        };
-        $("tri-a").addEventListener("change", sync);
-        $("tri-b").addEventListener("change", sync);
-        $("tri-c").addEventListener("change", sync);
-      }
+} else if (q.type === "triple") {
+  const val = cur || { a: "", b: "", c: "" };
+  const [t0, t1, t2, t3] = q.template || ["", "", "", ""];
+  body.innerHTML = `
+    <div style="line-height:2.1;margin-top:8px;font-size:0.95rem;">
+      <span>${t0}</span>
+      <select class="inline-select" id="tri-a" style="max-width:100%;">
+        <option value="">選択</option>
+        ${q.options1.map((o) => `<option value="${o}" ${val.a === o ? "selected" : ""}>${o}</option>`).join("")}
+      </select>
+      <span>${t1}</span>
+      <select class="inline-select" id="tri-b" style="max-width:100%;">
+        <option value="">選択</option>
+        ${q.options2.map((o) => `<option value="${o}" ${val.b === o ? "selected" : ""}>${o}</option>`).join("")}
+      </select>
+      <span>${t2}</span>
+      <select class="inline-select" id="tri-c" style="max-width:100%;">
+        <option value="">選択</option>
+        ${q.options3.map((o) => `<option value="${o}" ${val.c === o ? "selected" : ""}>${o}</option>`).join("")}
+      </select>
+      <span>${t3}</span>
+    </div>`;
+  const sync = () => {
+    state.p23Answers[q.id] = {
+      a: $("tri-a").value,
+      b: $("tri-b").value,
+      c: $("tri-c").value
+    };
+  };
+  $("tri-a").addEventListener("change", sync);
+  $("tri-b").addEventListener("change", sync);
+  $("tri-c").addEventListener("change", sync);
+}
 
       const isLast = state.p23Idx === state.p23Questions.length - 1;
       $("btn-prev-q").disabled = state.p23Idx === 0;
