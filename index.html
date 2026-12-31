@@ -26,6 +26,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
       line-height: 1.55;
       -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
     }
     .hidden { display: none !important; }
 
@@ -33,21 +34,33 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      height: 56px;
-      padding: 0 14px;
+      height: 54px;
+      padding: 0 10px;
       background: rgba(11, 18, 32, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 6px;
     }
-    .brand { font-weight: 700; font-size: 0.95rem; white-space: nowrap; }
-    .header-right { display: flex; align-items: center; gap: 8px; }
+    .brand {
+      font-weight: 700;
+      font-size: 0.88rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
     .chip {
-      font-size: 0.78rem;
-      padding: 4px 9px;
+      font-size: 0.72rem;
+      padding: 4px 7px;
       border-radius: 999px;
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -70,7 +83,7 @@
       transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
     }
     .btn:active { transform: scale(0.98); }
-    .btn-sm { padding: 6px 10px; font-size: 0.8rem; border-radius: 8px; }
+    .btn-sm { padding: 5px 8px; font-size: 0.75rem; border-radius: 8px; white-space: nowrap; }
     .btn-primary { background: var(--accent); border-color: var(--accent); color: #052e16; }
     .btn-primary:hover { background: var(--accent-2); color: #ecfdf5; }
     .btn-danger { background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.5); color: #fecaca; }
@@ -85,6 +98,7 @@
     }
     h1 { font-size: 1.45rem; margin: 0 0 8px; }
     h2 { font-size: 1.15rem; margin: 0 0 10px; }
+    h3 { font-size: 0.95rem; margin: 12px 0 6px; color: var(--muted); }
     p { margin: 0 0 10px; }
     .muted { color: var(--muted); font-size: 0.9rem; }
     .notice {
@@ -94,6 +108,13 @@
       padding: 12px 14px;
       font-size: 0.88rem;
       margin: 12px 0;
+    }
+    .end-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-align: right;
+      line-height: 1.4;
+      flex: 1;
     }
     ul.clean { margin: 8px 0 0; padding-left: 18px; }
     ul.clean li { margin-bottom: 6px; }
@@ -115,14 +136,15 @@
     }
     .station-box {
       text-align: center;
-      padding: 26px 14px;
+      padding: 24px 14px;
       background: var(--surface-2);
       border-radius: 12px;
       border: 1px solid var(--border);
       margin-bottom: 14px;
     }
-    .station-name { font-size: 1.6rem; font-weight: 800; letter-spacing: 0.03em; }
-    .choices-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .station-name { font-size: 1.55rem; font-weight: 800; letter-spacing: 0.03em; }
+    .p1-prompt { font-size: 0.92rem; color: #fde68a; font-weight: 600; margin-bottom: 10px; }
+    .choices-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .choice-btn {
       width: 100%;
       text-align: left;
@@ -139,27 +161,26 @@
       border-color: var(--accent);
       font-weight: 700;
     }
-    .choices-3 .choice-btn { text-align: center; font-weight: 700; }
+    .choices-3 .choice-btn { text-align: center; font-weight: 700; font-size: 0.85rem; padding: 12px 6px; }
     .choices-stack { display: flex; flex-direction: column; gap: 8px; }
 
     /* Part 2 & 3 Split Layout (上下分割・内部スクロール) */
     .p23-shell {
       display: flex;
       flex-direction: column;
-      height: calc(100dvh - 56px);
+      height: calc(100dvh - 54px);
       max-width: 1200px;
       margin: 0 auto;
       overflow: hidden;
     }
     .passage-pane {
-      flex: 0 0 45%;
+      flex: 0 0 44%;
       min-height: 0;
       overflow-y: auto;
       padding: 14px 16px;
       border-bottom: 2px solid var(--border);
       background: var(--bg);
     }
-    .passage-pane.expanded { flex: 0 0 65%; }
     .q-pane {
       flex: 1 1 auto;
       min-height: 0;
@@ -169,7 +190,7 @@
     }
     @media (min-width: 860px) {
       .p23-shell { flex-direction: row; }
-      .passage-pane, .passage-pane.expanded {
+      .passage-pane {
         flex: 0 0 46%;
         height: 100%;
         border-bottom: none;
@@ -187,7 +208,7 @@
       gap: 8px;
       margin-bottom: 10px;
     }
-    .nav-row { display: flex; justify-content: space-between; gap: 10px; margin-top: 14px; }
+    .nav-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px; }
 
     /* Drawer & Modal */
     .drawer-backdrop, .modal-backdrop {
@@ -214,7 +235,7 @@
       border-radius: 14px;
       padding: 18px;
     }
-    .toc-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 12px 0; }
+    .toc-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 6px 0 12px; }
     .toc-btn {
       padding: 8px 4px;
       border-radius: 8px;
@@ -255,13 +276,12 @@
     <div class="header-right">
       <span class="chip" id="hdr-code">ID: ----</span>
       <span class="chip timer hidden" id="hdr-timer">15:00</span>
-      <button class="btn btn-sm hidden" id="btn-toggle-pane" type="button">本文拡大</button>
       <button class="btn btn-sm hidden" id="btn-open-toc" type="button">目次</button>
       <button class="btn btn-sm btn-danger hidden" id="btn-open-quit" type="button">終了</button>
     </div>
   </header>
 
-  <!-- 1. トップ画面（配点・大問内容非公開） -->
+  <!-- 1. トップ画面 -->
   <section id="screen-top" class="container">
     <div class="card">
       <h1>鉄道時事問題2026</h1>
@@ -304,14 +324,15 @@
 
       <div id="p1-rest-view" class="station-box hidden">
         <div class="muted" style="margin-bottom:6px;">次のセクション</div>
-        <div class="station-name" id="p1-rest-title">-</div>
-        <p class="muted" style="margin-top:8px;">準備ができたらスタートを押してください。</p>
+        <div class="station-name" id="p1-rest-title" style="margin-bottom:8px;">-</div>
+        <div class="p1-prompt" id="p1-rest-prompt">-</div>
+        <p class="muted" style="margin-top:4px;">準備ができたらスタートを押してください。</p>
         <button class="btn btn-primary" id="btn-p1-sec-start" type="button">スタート</button>
       </div>
 
       <div id="p1-active-view">
         <div class="station-box">
-          <div class="muted" id="p1-prompt-sub" style="margin-bottom:6px;">判定してください</div>
+          <div class="p1-prompt" id="p1-prompt-sub">判定してください</div>
           <div class="station-name" id="p1-station-name">-</div>
         </div>
         <div class="choices-3">
@@ -330,7 +351,7 @@
       <p>ここからは制限時間<strong>15分</strong>のカウントダウン方式です。</p>
       <ul class="clean">
         <li>解答のやり直しや、フラグを付けて目次から確認することができます。</li>
-        <li>途中終了も可能です。</li>
+        <li>終了する場合は、画面右上の「終了」ボタンを押してください。</li>
       </ul>
       <button class="btn btn-primary" id="btn-p23-start" type="button" style="width:100%;margin-top:12px;">タイマーを開始する</button>
     </div>
@@ -349,6 +370,7 @@
       <div class="nav-row">
         <button class="btn" id="btn-prev-q" type="button">← 前へ</button>
         <button class="btn btn-primary" id="btn-next-q" type="button">次へ →</button>
+        <div class="end-note hidden" id="p23-end-note">終了する場合は、画面右上の<br>「終了」ボタンを押してください。</div>
       </div>
     </div>
   </section>
@@ -357,7 +379,7 @@
   <section id="screen-finish" class="container hidden">
     <div class="card">
       <h2>テスト終了</h2>
-      <p class="muted">以下の識別コードを控えたうえで、アンケートへお進みください。</p>
+      <p class="muted">以下の識別コードを控えたうえで、アンケートへお進みください。<br><strong>※識別コードは成績の問い合わせ時に必要です。</strong></p>
       <div class="code-box" id="finish-code">----</div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
         <button class="btn" id="btn-copy-code" type="button" style="flex:1;">識別コードをコピー</button>
@@ -366,7 +388,7 @@
     </div>
   </section>
 
-  <!-- 7. アンケート画面（3問：難易度4段階・制限時間4段階・感想記述式） -->
+  <!-- 7. アンケート画面（中間択なしの4択×2＋記述式） -->
   <section id="screen-survey" class="container hidden">
     <div class="card">
       <h2>アンケート</h2>
@@ -374,18 +396,18 @@
       <div style="margin-bottom:12px;">
         <label style="display:block;font-weight:600;margin-bottom:6px;">1. 全体の難易度はいかがでしたか？</label>
         <select class="inline-select" id="survey-diff" style="width:100%;">
-          <option value="易しい">易しい</option>
+          <option value="とても易しい">とても易しい</option>
           <option value="やや易しい">やや易しい</option>
           <option value="やや難しい" selected>やや難しい</option>
-          <option value="難しい">難しい</option>
+          <option value="とても難しい">とても難しい</option>
         </select>
       </div>
       <div style="margin-bottom:12px;">
         <label style="display:block;font-weight:600;margin-bottom:6px;">2. 制限時間はいかがでしたか？</label>
         <select class="inline-select" id="survey-time" style="width:100%;">
-          <option value="余裕があった">余裕があった</option>
-          <option value="ちょうどよかった" selected>ちょうどよかった</option>
-          <option value="やや短かった">やや短かった</option>
+          <option value="かなり長かった">かなり長かった</option>
+          <option value="やや長かった">やや長かった</option>
+          <option value="やや短かった" selected>やや短かった</option>
           <option value="かなり短かった">かなり短かった</option>
         </select>
       </div>
@@ -403,10 +425,11 @@
       <h2>結果</h2>
       <div class="score-big" id="final-score">0 / 100点</div>
       <p class="muted" style="text-align:center;">識別コード: <strong id="result-code">----</strong></p>
+      <p class="muted" style="text-align:center;font-size:0.82rem;">※各問題の正誤など成績の問い合わせ時に必要です。</p>
     </div>
   </section>
 
-  <!-- 目次ドロワー -->
+  <!-- 目次ドロワー（第二問・第三問で分離表示） -->
   <div class="drawer-backdrop hidden" id="toc-backdrop">
     <div class="drawer">
       <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -414,7 +437,10 @@
         <button class="btn btn-sm" id="btn-close-toc" type="button">閉じる</button>
       </div>
       <p class="muted" style="margin-top:8px;">緑：解答済 / 黄枠：フラグ</p>
-      <div class="toc-grid" id="toc-grid"></div>
+      <h3>第二問</h3>
+      <div class="toc-grid" id="toc-grid-p2"></div>
+      <h3>第三問</h3>
+      <div class="toc-grid" id="toc-grid-p3"></div>
     </div>
   </div>
 
@@ -440,7 +466,11 @@
     const TEST_DATA = {
       part1: [
         {
-          id: "new", title: "セクション1", pickCount: 5, minTrue: 1,
+          id: "new",
+          title: "セクション1",
+          prompt: "次の駅は2026年1月〜12月に開業した「新駅」ですか？",
+          pickCount: 5,
+          minTrue: 1,
           questions: [
             { id: "new_01", station: "手柄山平和公園駅", answer: "true" },
             { id: "new_02", station: "しきぶ駅", answer: "true" },
@@ -454,7 +484,11 @@
           ]
         },
         {
-          id: "closed1", title: "セクション2", pickCount: 5, minTrue: 1,
+          id: "closed1",
+          title: "セクション2",
+          prompt: "次の駅は2026年1月〜12月に「廃線と同時に廃止」された駅ですか？",
+          pickCount: 5,
+          minTrue: 1,
           questions: [
             { id: "c1_01", station: "北一已駅", answer: "true" },
             { id: "c1_02", station: "秩父別駅", answer: "true" },
@@ -467,7 +501,11 @@
           ]
         },
         {
-          id: "closed2", title: "セクション3", pickCount: 5, minTrue: 1,
+          id: "closed2",
+          title: "セクション3",
+          prompt: "次の駅は2026年1月〜12月に「廃止（廃線同時以外）」された駅ですか？",
+          pickCount: 5,
+          minTrue: 1,
           questions: [
             { id: "c2_01", station: "仁山駅", answer: "true" },
             { id: "c2_02", station: "二股駅", answer: "true" },
@@ -482,7 +520,11 @@
           ]
         },
         {
-          id: "ic1", title: "セクション4", pickCount: 5, minTrue: 1,
+          id: "ic1",
+          title: "セクション4",
+          prompt: "次の駅（西日本エリア）は2026年1月〜12月に「ICカード新規導入」された駅ですか？",
+          pickCount: 5,
+          minTrue: 1,
           questions: [
             { id: "ic1_01", station: "木花駅", answer: "true" },
             { id: "ic1_02", station: "八日市駅", answer: "true" },
@@ -502,7 +544,11 @@
           ]
         },
         {
-          id: "ic2", title: "セクション5", pickCount: 5, minTrue: 1,
+          id: "ic2",
+          title: "セクション5",
+          prompt: "次の駅（東日本エリア）は2026年1月〜12月に「ICカード新規導入」された駅ですか？",
+          pickCount: 5,
+          minTrue: 1,
           questions: [
             { id: "ic2_01", station: "信濃大町駅", answer: "true" },
             { id: "ic2_02", station: "白馬駅", answer: "true" },
@@ -531,26 +577,26 @@
         { speaker: "花子", text: "特に②関西エリア（ここでは三重県を除く2府4県として扱う）では、【 ク 】へとここ1年で急拡大したんだよ！" }
       ],
       part2Questions: [
-        { id: "p2_1", label: "第二問 問1", type: "single", points: 3, shuffle: true, text: "空欄【 ア 】に入る都道府県として正しいものを選べ。", options: ["大分県", "熊本県", "佐賀県", "長崎県", "宮崎県", "鹿児島県"], answer: "熊本県" },
-        { id: "p2_2", label: "第二問 問2", type: "single", points: 3, shuffle: false, text: "空欄【 イ 】に入る路線の長さ（営業キロの目安）として正しいものを選べ。", options: ["15km", "20km", "25km", "30km", "35km", "40km", "45km", "50km"], answer: "25km" },
-        { id: "p2_3", label: "第二問 問3", type: "single", points: 3, shuffle: false, text: "空欄【 ウ 】に入る運転見合わせの原因として正しいものを選べ。", options: ["2016年熊本地震", "2018年西日本豪雨", "2020年豪雨災害", "2022年台風14号"], answer: "2020年豪雨災害" },
-        { id: "p2_4", label: "第二問 問4", type: "single", points: 4, shuffle: true, text: "下線部①（2021年11月に部分運転再開した区間）の両端にあてはまる組み合わせを選べ。", options: ["人吉温泉・肥後西村", "人吉温泉・あさぎり", "人吉温泉・湯前", "肥後西村・あさぎり", "肥後西村・湯前", "あさぎり・湯前"], answer: "肥後西村・湯前" },
-        { id: "p2_5", label: "第二問 問5", type: "single", points: 3, shuffle: false, text: "空欄【 エ 】に入る全線運転再開の月として正しいものを選べ。", options: ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"], answer: "9月" },
-        { id: "p2_6", label: "第二問 問6", type: "single", points: 3, shuffle: false, text: "空欄【 オ 】に入るエキタグ導入駅数として正しいものを選べ。", options: ["2駅", "4駅", "6駅", "8駅", "10駅", "12駅"], answer: "6駅" },
-        { id: "p2_7", label: "第二問 問7", type: "pair", points: 5, text: "空欄【 カ 】・【 キ 】の組み合わせとして正しいものを選べ。", optionsA: ["800駅", "1200駅", "1600駅", "2000駅", "2400駅", "2800駅"], optionsB: ["1050駅", "1450駅", "1850駅", "2250駅", "2650駅", "3050駅"], answerA: "1600駅", answerB: "2650駅" },
-        { id: "p2_8", label: "第二問 問8", type: "single", points: 4, shuffle: true, text: "空欄【 ク 】に入る関西エリアの導入駅数の推移として正しいものを選べ。", options: ["172駅 → 224駅", "172駅 → 292駅", "172駅 → 361駅", "172駅 → 426駅"], answer: "172駅 → 426駅" },
-        { id: "p2_9", label: "第二問 問9", type: "multi_penalty", points: 6, penaltyPerMiss: 2, shuffle: true, text: "下線部②関西エリアにおいて、エキタグを導入している事業者をすべて選べ。", options: ["阪急", "阪神", "京阪", "近鉄", "南海", "JR西日本", "Osaka Metro", "神戸市営地下鉄", "京都市営地下鉄"], answer: ["阪急", "阪神", "京阪", "近鉄", "南海", "JR西日本", "神戸市営地下鉄"] },
-        { id: "p2_10", label: "第二問 問10", type: "multi_penalty", points: 6, penaltyPerMiss: 2, shuffle: true, text: "下線部②関西エリアにおいて、エキタグを導入している事業者をすべて選べ。", options: ["近江鉄道", "信楽高原鐵道", "京都丹後鉄道", "水間鉄道", "神戸電鉄", "北条鉄道", "和歌山電鐵", "能勢電鉄", "山陽電車"], answer: ["近江鉄道", "神戸電鉄", "和歌山電鐵", "能勢電鉄"] }
+        { id: "p2_1", num: 1, label: "第二問 問1", type: "single", points: 3, shuffle: true, text: "空欄【 ア 】に入る都道府県として正しいものを選べ。", options: ["大分県", "熊本県", "佐賀県", "長崎県", "宮崎県", "鹿児島県"], answer: "熊本県" },
+        { id: "p2_2", num: 2, label: "第二問 問2", type: "single", points: 3, shuffle: false, text: "空欄【 イ 】に入る路線の長さ（営業キロの目安）として正しいものを選べ。", options: ["15km", "20km", "25km", "30km", "35km", "40km", "45km", "50km"], answer: "25km" },
+        { id: "p2_3", num: 3, label: "第二問 問3", type: "single", points: 3, shuffle: false, text: "空欄【 ウ 】に入る運転見合わせの原因として正しいものを選べ。", options: ["2016年熊本地震", "2018年西日本豪雨", "2020年豪雨災害", "2022年台風14号"], answer: "2020年豪雨災害" },
+        { id: "p2_4", num: 4, label: "第二問 問4", type: "single", points: 4, shuffle: true, text: "下線部①（2021年11月に部分運転再開した区間）の両端にあてはまる組み合わせを選べ。", options: ["人吉温泉・肥後西村", "人吉温泉・あさぎり", "人吉温泉・湯前", "肥後西村・あさぎり", "肥後西村・湯前", "あさぎり・湯前"], answer: "肥後西村・湯前" },
+        { id: "p2_5", num: 5, label: "第二問 問5", type: "single", points: 3, shuffle: false, text: "空欄【 エ 】に入る全線運転再開の月として正しいものを選べ。", options: ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"], answer: "9月" },
+        { id: "p2_6", num: 6, label: "第二問 問6", type: "single", points: 3, shuffle: false, text: "空欄【 オ 】に入るエキタグ導入駅数として正しいものを選べ。", options: ["2駅", "4駅", "6駅", "8駅", "10駅", "12駅"], answer: "6駅" },
+        { id: "p2_7", num: 7, label: "第二問 問7", type: "pair", points: 5, text: "空欄【 カ 】・【 キ 】の組み合わせとして正しいものを選べ。", optionsA: ["800駅", "1200駅", "1600駅", "2000駅", "2400駅", "2800駅"], optionsB: ["1050駅", "1450駅", "1850駅", "2250駅", "2650駅", "3050駅"], answerA: "1600駅", answerB: "2650駅" },
+        { id: "p2_8", num: 8, label: "第二問 問8", type: "single", points: 4, shuffle: true, text: "空欄【 ク 】に入る関西エリアの導入駅数の推移として正しいものを選べ。", options: ["172駅 → 224駅", "172駅 → 292駅", "172駅 → 361駅", "172駅 → 426駅"], answer: "172駅 → 426駅" },
+        { id: "p2_9", num: 9, label: "第二問 問9", type: "multi_penalty", points: 6, penaltyPerMiss: 2, shuffle: true, text: "下線部②関西エリアにおいて、エキタグを導入している事業者をすべて選べ。", options: ["阪急", "阪神", "京阪", "近鉄", "南海", "JR西日本", "Osaka Metro", "神戸市営地下鉄", "京都市営地下鉄"], answer: ["阪急", "阪神", "京阪", "近鉄", "南海", "JR西日本", "神戸市営地下鉄"] },
+        { id: "p2_10", num: 10, label: "第二問 問10", type: "multi_penalty", points: 6, penaltyPerMiss: 2, shuffle: true, text: "下線部②関西エリアにおいて、エキタグを導入している事業者をすべて選べ。", options: ["近江鉄道", "信楽高原鐵道", "京都丹後鉄道", "水間鉄道", "神戸電鉄", "北条鉄道", "和歌山電鐵", "能勢電鉄", "山陽電車"], answer: ["近江鉄道", "神戸電鉄", "和歌山電鐵", "能勢電鉄"] }
       ],
       part3Passage: "2026年春 ダイヤ改正・運賃改定 一問一答（全7問）",
       part3Questions: [
-        { id: "p3_1", label: "第三問 問1", type: "single", points: 4, shuffle: false, text: "2026年春のJR東日本の運賃改定により、きっぷの初乗り運賃（営業キロ3kmまで）は何円になったか。", options: ["140円", "150円", "160円", "170円", "180円", "190円"], answer: "160円" },
-        { id: "p3_2", label: "第三問 問2", type: "multi_exact", points: 4, shuffle: true, text: "2026年春の東海道新幹線ダイヤ改正の内容として正しいものをすべて選べ。", options: ["京都始発・上りの臨時「のぞみ」が新規設定された", "岐阜羽島始発・上りの臨時「こだま」が新規設定された", "小田原始発・下りの臨時「ひかり」が新規設定された", "夜行新幹線「ルミエールエクスプレス」がGWに運転された"], answer: ["京都始発・上りの臨時「のぞみ」が新規設定された", "岐阜羽島始発・上りの臨時「こだま」が新規設定された"] },
-        { id: "p3_3", label: "第三問 問3", type: "multi_exact", points: 4, shuffle: true, text: "2026年春のJR奈良線ダイヤ改正後における、みやこ路快速の停車駅としてあてはまるものをすべて選べ。", options: ["東福寺", "稲荷", "桃山", "JR小倉", "新田", "平城山"], answer: ["東福寺", "稲荷", "JR小倉", "新田"] },
-        { id: "p3_4", label: "第三問 問4", type: "triple", points: 6, text: "2026年春に取扱いが終了したJRの「往復割引」の制度内容として、正しい組み合わせを選べ。", options1: ["101km", "201km", "401km", "601km"], options2: ["復路の運賃", "往路および復路の運賃", "復路の運賃と特急料金", "往路と復路の運賃と特急料金"], options3: ["5%", "10%", "15%", "20%"], answer1: "601km", answer2: "往路および復路の運賃", answer3: "10%" },
-        { id: "p3_5", label: "第三問 問5", type: "multi_exact", points: 4, shuffle: true, text: "2026年春の近鉄ダイヤ変更により、新たに定期特急列車の停車駅に追加された駅をすべて選べ。", options: ["近鉄郡山", "五位堂", "田原本", "大和高田", "飛鳥", "河内国分"], answer: ["近鉄郡山", "五位堂"] },
-        { id: "p3_6", label: "第三問 問6", type: "single", points: 4, shuffle: false, text: "2026年春の近鉄ダイヤ変更により、近鉄大阪線に新設された列車種別は何か。", options: ["区間準急", "通勤準急", "区間急行", "通勤急行", "区間快速", "通勤快速"], answer: "区間急行" },
-        { id: "p3_7", label: "第三問 問7", type: "single", points: 4, shuffle: false, text: "2026年春の神戸市営地下鉄ダイヤ改正により、海岸線の平日日中ダイヤは毎時何本程度の運転となったか。", options: ["3本", "4本", "5本", "6本", "7.5本", "8本"], answer: "4本" }
+        { id: "p3_1", num: 1, label: "第三問 問1", type: "single", points: 4, shuffle: false, text: "2026年春のJR東日本の運賃改定により、きっぷの初乗り運賃（営業キロ3kmまで）は何円になったか。", options: ["140円", "150円", "160円", "170円", "180円", "190円"], answer: "160円" },
+        { id: "p3_2", num: 2, label: "第三問 問2", type: "multi_exact", points: 4, shuffle: true, text: "2026年春の東海道新幹線ダイヤ改正の内容として正しいものをすべて選べ。", options: ["京都始発・上りの臨時「のぞみ」が新規設定された", "岐阜羽島始発・上りの臨時「こだま」が新規設定された", "小田原始発・下りの臨時「ひかり」が新規設定された", "夜行新幹線「ルミエールエクスプレス」がGWに運転された"], answer: ["京都始発・上りの臨時「のぞみ」が新規設定された", "岐阜羽島始発・上りの臨時「こだま」が新規設定された"] },
+        { id: "p3_3", num: 3, label: "第三問 問3", type: "multi_exact", points: 4, shuffle: true, text: "2026年春のJR奈良線ダイヤ改正後における、みやこ路快速の停車駅としてあてはまるものをすべて選べ。", options: ["東福寺", "稲荷", "桃山", "JR小倉", "新田", "平城山"], answer: ["東福寺", "稲荷", "JR小倉", "新田"] },
+        { id: "p3_4", num: 4, label: "第三問 問4", type: "triple", points: 6, text: "2026年春に取扱いが終了したJRの「往復割引」の制度内容として、正しい組み合わせを選べ。", options1: ["101km", "201km", "401km", "601km"], options2: ["復路の運賃", "往路および復路の運賃", "復路の運賃と特急料金", "往路と復路の運賃と特急料金"], options3: ["5%", "10%", "15%", "20%"], answer1: "601km", answer2: "往路および復路の運賃", answer3: "10%" },
+        { id: "p3_5", num: 5, label: "第三問 問5", type: "multi_exact", points: 4, shuffle: true, text: "2026年春の近鉄ダイヤ変更により、新たに定期特急列車の停車駅に追加された駅をすべて選べ。", options: ["近鉄郡山", "五位堂", "田原本", "大和高田", "飛鳥", "河内国分"], answer: ["近鉄郡山", "五位堂"] },
+        { id: "p3_6", num: 6, label: "第三問 問6", type: "single", points: 4, shuffle: false, text: "2026年春の近鉄ダイヤ変更により、近鉄大阪線に新設された列車種別は何か。", options: ["区間準急", "通勤準急", "区間急行", "通勤急行", "区間快速", "通勤快速"], answer: "区間急行" },
+        { id: "p3_7", num: 7, label: "第三問 問7", type: "single", points: 4, shuffle: false, text: "2026年春の神戸市営地下鉄ダイヤ改正により、海岸線の平日日中ダイヤは毎時何本程度の運転となったか。", options: ["3本", "4本", "5本", "6本", "7.5本", "8本"], answer: "4本" }
       ]
     };
 
@@ -611,7 +657,6 @@
         .forEach((s) => $(s).classList.toggle("hidden", s !== id));
       const isP23 = id === "screen-p23-quiz";
       $("hdr-timer").classList.toggle("hidden", !isP23);
-      $("btn-toggle-pane").classList.toggle("hidden", !isP23);
       $("btn-open-toc").classList.toggle("hidden", !isP23);
       $("btn-open-quit").classList.toggle("hidden", !isP23);
     }
@@ -690,6 +735,7 @@
       state.p1Session = TEST_DATA.part1.map((sec) => ({
         id: sec.id,
         title: sec.title,
+        prompt: sec.prompt,
         questions: pickSectionQuestionsWithMinTrue(sec.questions, sec.pickCount, sec.minTrue || 1)
       }));
       state.p1Log = [];
@@ -715,6 +761,7 @@
       $("p1-sec-label").textContent = sec.title;
       $("p1-q-counter").textContent = "待機中";
       $("p1-rest-title").textContent = sec.title;
+      $("p1-rest-prompt").textContent = sec.prompt;
       $("p1-rest-view").classList.remove("hidden");
       $("p1-active-view").classList.add("hidden");
     }
@@ -731,6 +778,7 @@
       const q = sec.questions[state.p1QIdx];
       state.p1Selected = null;
       $("p1-q-counter").textContent = `${state.p1QIdx + 1} / ${sec.questions.length}`;
+      $("p1-prompt-sub").textContent = sec.prompt;
       $("p1-station-name").textContent = q.station;
       document.querySelectorAll("[data-p1-ans]").forEach((b) => b.classList.remove("selected"));
 
@@ -869,8 +917,8 @@
             <select class="inline-select" id="pair-a"><option value="">【 カ 】を選択</option>${q.optionsA.map((o) => `<option value="${o}" ${val.a===o?"selected":""}>${o}</option>`).join("")}</select>
             <select class="inline-select" id="pair-b"><option value="">【 キ 】を選択</option>${q.optionsB.map((o) => `<option value="${o}" ${val.b===o?"selected":""}>${o}</option>`).join("")}</select>
           </div>`;
-        $("pair-a").addEventListener("change", (e) => { state.p23Answers[q.id] = { ...state.p23Answers[q.id], a: e.target.value, b: (state.p23Answers[q.id]?.b || "") }; });
-        $("pair-b").addEventListener("change", (e) => { state.p23Answers[q.id] = { ...state.p23Answers[q.id], a: (state.p23Answers[q.id]?.a || ""), b: e.target.value }; });
+        $("pair-a").addEventListener("change", (e) => { state.p23Answers[q.id] = { a: e.target.value, b: (state.p23Answers[q.id]?.b || "") }; });
+        $("pair-b").addEventListener("change", (e) => { state.p23Answers[q.id] = { a: (state.p23Answers[q.id]?.a || ""), b: e.target.value }; });
       } else if (q.type === "triple") {
         const val = cur || { a: "", b: "", c: "" };
         body.innerHTML = `
@@ -887,8 +935,10 @@
         $("tri-c").addEventListener("change", sync);
       }
 
+      const isLast = state.p23Idx === state.p23Questions.length - 1;
       $("btn-prev-q").disabled = state.p23Idx === 0;
-      $("btn-next-q").textContent = state.p23Idx === state.p23Questions.length - 1 ? "提出する" : "次へ →";
+      $("btn-next-q").classList.toggle("hidden", isLast);
+      $("p23-end-note").classList.toggle("hidden", !isLast);
     }
 
     $("btn-toggle-flag").addEventListener("click", () => {
@@ -901,30 +951,27 @@
     });
     $("btn-next-q").addEventListener("click", () => {
       if (state.p23Idx < state.p23Questions.length - 1) { state.p23Idx += 1; renderPart23(); }
-      else finishTest();
-    });
-
-    $("btn-toggle-pane").addEventListener("click", () => {
-      const expanded = $("passage-pane").classList.toggle("expanded");
-      $("btn-toggle-pane").textContent = expanded ? "本文縮小" : "本文拡大";
     });
 
     $("btn-open-toc").addEventListener("click", () => {
-      const grid = $("toc-grid");
-      grid.innerHTML = "";
+      const g2 = $("toc-grid-p2");
+      const g3 = $("toc-grid-p3");
+      g2.innerHTML = "";
+      g3.innerHTML = "";
       state.p23Questions.forEach((q, i) => {
         const b = document.createElement("button");
         b.type = "button";
         const ans = state.p23Answers[q.id];
         const hasAns = Array.isArray(ans) ? ans.length > 0 : !!ans;
         b.className = "toc-btn" + (hasAns ? " answered" : "") + (state.p23Flags[q.id] ? " flagged" : "");
-        b.textContent = i + 1;
+        b.textContent = q.num;
         b.addEventListener("click", () => {
           state.p23Idx = i;
           $("toc-backdrop").classList.add("hidden");
           renderPart23();
         });
-        grid.appendChild(b);
+        if (q.id.startsWith("p2_")) g2.appendChild(b);
+        else g3.appendChild(b);
       });
       $("toc-backdrop").classList.remove("hidden");
     });
